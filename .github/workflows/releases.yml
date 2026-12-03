@@ -1,0 +1,47 @@
+# Každou hodinu doplní na web nová vydání a chybějící odkazy
+# (Apple Music, Spotify, YouTube) – viz .github/scripts/update_releases.py.
+# Ručně: Actions → Nová vydání → Run workflow (vypíše i stav všech zdrojů).
+#
+# GitHub vypne plánované spouštění, když v repozitáři 60 dní nepřibude commit
+# (pošle e-mail); znovu se zapne v Actions → Nová vydání → Enable workflow.
+
+name: Nová vydání
+
+on:
+  schedule:
+    - cron: '23 * * * *' # every hour at :23 UTC (00:23 Prague time in winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: releases
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Look for new releases
+        run: >
+          python3 .github/scripts/update_releases.py
+          --message-file "$RUNNER_TEMP/message.txt"
+          ${{ github.event_name == 'workflow_dispatch' && '--check' || '' }}
+
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -f "$RUNNER_TEMP/message.txt" ] || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898729+github-actions[bot]@users.noreply.github.com'
+          git add -A assets index.html en .github/scripts/releases-seen.json
+          git commit -q -F "$RUNNER_TEMP/message.txt"
+          git pull -q --rebase
+          git push -q
+          # Make sure GitHub Pages rebuilds after a push made by this workflow.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent || true
