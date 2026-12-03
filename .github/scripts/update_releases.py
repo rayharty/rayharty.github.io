@@ -233,7 +233,8 @@ def find_youtube_audio(release):
     try:
         query = urllib.parse.quote_plus(f"Ray Harty {release['title']}")
         # SOCS skips the cookie consent page YouTube shows to European visitors.
-        page = fetch(f'https://www.youtube.com/results?search_query={query}', {'Cookie': 'SOCS=CAI'}).decode('utf-8')
+        # gl=CZ: Czech results, where the band's releases go live first.
+        page = fetch(f'https://www.youtube.com/results?search_query={query}&gl=CZ&hl=en', {'Cookie': 'SOCS=CAI'}).decode('utf-8')
     except Exception as error:
         log(f"YouTube: search for {release['title']} failed ({error!r})")
         return None
