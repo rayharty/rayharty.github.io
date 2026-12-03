@@ -230,15 +230,23 @@ def find_youtube_audio(release):
     except Exception as error:
         log(f"YouTube: search for {release['title']} failed ({error!r})")
         return None
-    for video_id in list(dict.fromkeys(re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', page)))[:15]:
+    candidates = list(dict.fromkeys(re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', page)))[:15]
+    errors = []
+    for video_id in candidates:
         url = f'https://www.youtube.com/watch?v={video_id}'
         try:
             channel, title = youtube_owner(url)
-        except Exception:
+        except Exception as error:
+            errors.append(repr(error))
             continue
         if channel == YOUTUBE_TOPIC_CHANNEL_ID and words(title) == words(release['title']):
             return url
-    log(f"YouTube: no YouTube Music track for {release['title']} yet")
+    log(
+        f"YouTube: no YouTube Music track for {release['title']} yet "
+        f"({len(candidates)} search results, page {len(page)} chars"
+        + (f", {len(errors)} not checkable: {errors[0]}" if errors else '')
+        + ')'
+    )
     return None
 
 
