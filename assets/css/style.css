@@ -76,6 +76,7 @@ a {
 .hero ::selection,
 .site-header ::selection,
 .section--primary ::selection,
+.past-shows ::selection,
 .site-footer ::selection {
   background: var(--paper);
   color: var(--primary);
@@ -587,6 +588,111 @@ a {
   .concert__action {
     grid-area: action;
   }
+}
+
+/* Previous shows: button under the list, opens a dialog */
+.concerts__past {
+  margin-top: 2rem;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.past-shows {
+  width: min(100% - 2 * var(--gutter), 44rem);
+  max-height: 85vh;
+  max-height: min(85svh, 52rem);
+  padding: 0;
+  border: 0;
+  background: var(--primary);
+  color: var(--paper);
+}
+
+/* --primary-dark at 85 % (::backdrop can't read custom properties everywhere) */
+.past-shows::backdrop {
+  background: rgb(24 24 132 / 0.85);
+}
+
+.past-shows__inner {
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* Title and close button stay visible while the list scrolls */
+.past-shows__head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: clamp(1.25rem, 4vw, 2rem) 0 1.25rem;
+  background: var(--primary);
+}
+
+.past-shows__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  font-weight: 900;
+  font-stretch: 125%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.past-shows__close {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: var(--rule);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.past-shows__close:hover {
+  background: var(--paper);
+  color: var(--primary);
+}
+
+.past-shows__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule);
+}
+
+.past-show {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 9rem) 1fr;
+  align-items: baseline;
+  gap: 0.25rem 1.5rem;
+  padding: 0.9rem 0;
+  border-bottom: var(--rule);
+}
+
+.past-show__date {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.past-show__city {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-stretch: 115%;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.past-show__venue {
+  display: block;
+  font-weight: 500;
 }
 
 /* --- releases ------------------------------------------------------ */

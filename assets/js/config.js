@@ -45,7 +45,10 @@ const SITE = {
   // Koncerty z Google Sheets: Soubor → Sdílet → Publikovat na webu →
   // vybrat list → „Hodnoty oddělené čárkami (.csv)“ → zkopírovat odkaz.
   // Sloupce: datum | cas | mesto | misto | vstupenky | poznamka | poznamka_en
-  concertsCsv: '',
+  // Tabulka je na Google Drive: Ray Harty → „Ray Harty – koncerty“. Odehrané
+  // koncerty se na webu samy přesunou do okna „Předchozí koncerty“.
+  concertsCsv:
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vS_Fb9OROmVfUGci8UIbSynNLgh17yKnhutKcQnOxNrdrj6rOw77Xn37cgybqJ-blrtbW46CPs-QpoA/pub?gid=0&single=true&output=csv',
 
   // Vydané nahrávky jsou v assets/js/releases.js – nová vydání se tam
   // doplňují automaticky.

@@ -337,6 +337,47 @@
     concertStatus.replaceChildren(message, ...(instagram ? [' ', before, externalLink(instagram, label), after] : []));
   }
 
+  // --- previous shows: a dialog opened from the Live section --------------
+
+  const pastShowsOpen = document.querySelector('[data-past-shows-open]');
+  const pastShows = document.querySelector('[data-past-shows]');
+  const pastDateFormat = new Intl.DateTimeFormat(T.locale, {
+    day: 'numeric',
+    month: LANG === 'en' ? 'short' : 'numeric',
+    year: 'numeric',
+  });
+
+  function pastShowRow(c) {
+    return h(
+      'li',
+      { class: 'past-show' },
+      h('time', { class: 'past-show__date', datetime: c.iso }, pastDateFormat.format(c.date)),
+      h(
+        'div',
+        {},
+        h('span', { class: 'past-show__city' }, c.mesto),
+        c.misto && h('span', { class: 'past-show__venue' }, c.misto)
+      )
+    );
+  }
+
+  function showPastShows(concerts) {
+    if (!concerts.length) return;
+    pastShows.querySelector('[data-past-shows-list]').append(...concerts.map(pastShowRow));
+    pastShowsOpen.hidden = false;
+  }
+
+  pastShowsOpen.addEventListener('click', () => {
+    pastShows.showModal();
+    document.body.classList.add('no-scroll');
+  });
+  pastShows.addEventListener('close', () => document.body.classList.remove('no-scroll'));
+  pastShows.querySelector('[data-past-shows-close]').addEventListener('click', () => pastShows.close());
+  // The content fills the dialog, so a click on the dialog itself is on the backdrop.
+  pastShows.addEventListener('click', (e) => {
+    if (e.target === pastShows) pastShows.close();
+  });
+
   async function loadConcerts() {
     if (!SITE.concertsCsv) return showConcertStatus(T.noConcerts, false);
     try {
@@ -344,9 +385,9 @@
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const concerts = toConcerts(parseCsv(await response.text()))
-        .filter((c) => c.date >= today)
-        .sort((a, b) => a.date - b.date);
+      const all = toConcerts(parseCsv(await response.text()));
+      const concerts = all.filter((c) => c.date >= today).sort((a, b) => a.date - b.date);
+      showPastShows(all.filter((c) => c.date < today).sort((a, b) => b.date - a.date));
 
       if (!concerts.length) return showConcertStatus(T.noConcerts, false);
       concertList.append(...concerts.map(concertRow));
