@@ -14,6 +14,15 @@
 
 SITE.releases = [
   {
+    "title": "friendly advice",
+    "type": "single",
+    "year": 2026,
+    "cover": "assets/img/covers/friendly-advice.jpg",
+    "spotify": "https://open.spotify.com/artist/3stYsX85nZlBSV6mfdntzS",
+    "appleMusic": "https://music.apple.com/cz/album/friendly-advice-single/6838477615",
+    "youtube": ""
+  },
+  {
     "title": "the world is spinning (demo)",
     "type": "single",
     "year": 2026,
