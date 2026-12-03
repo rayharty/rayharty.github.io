@@ -13,7 +13,7 @@
       latest: { single: 'Nejnovější singl', ep: 'Nejnovější EP', album: 'Nejnovější album' },
       tracklist: 'Tracklist nového alba',
       noReleases: 'Pracujeme na debutovém albu. Brzy tu bude.',
-      noConcerts: 'Zrovna nemáme ohlášené žádné koncerty.',
+      noConcerts: 'Stay tuned, něco se chystá.',
       concertsError: 'Koncerty se teď nepodařilo načíst.',
       followIg: ['Nové termíny hlásíme na ', 'Instagramu', '.'],
     },
@@ -27,7 +27,7 @@
       latest: { single: 'Latest single', ep: 'Latest EP', album: 'Latest album' },
       tracklist: 'New album tracklist',
       noReleases: 'We’re working on our debut album. Coming soon.',
-      noConcerts: 'No shows announced right now.',
+      noConcerts: 'Stay tuned, new info to be announced soon.',
       concertsError: 'We couldn’t load the shows right now.',
       followIg: ['New dates are announced on ', 'Instagram', '.'],
     },
@@ -123,6 +123,7 @@
   document.querySelector('.site-nav').addEventListener('click', (e) => {
     if (e.target.closest('a')) setMenu(false);
   });
+  document.querySelector('.logo').addEventListener('click', () => setMenu(false));
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setMenu(false);
   });
@@ -329,14 +330,15 @@
   const concertList = document.querySelector('[data-concerts]');
   const concertStatus = document.querySelector('[data-concerts-status]');
 
-  function showConcertStatus(message) {
-    const instagram = safeUrl(SITE.links.instagram);
+  // The Instagram pointer is added to errors; "stay tuned" stands on its own.
+  function showConcertStatus(message, followInstagram = true) {
+    const instagram = followInstagram && safeUrl(SITE.links.instagram);
     const [before, label, after] = T.followIg;
     concertStatus.replaceChildren(message, ...(instagram ? [' ', before, externalLink(instagram, label), after] : []));
   }
 
   async function loadConcerts() {
-    if (!SITE.concertsCsv) return showConcertStatus(T.noConcerts);
+    if (!SITE.concertsCsv) return showConcertStatus(T.noConcerts, false);
     try {
       const response = await fetch(SITE.concertsCsv);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -346,7 +348,7 @@
         .filter((c) => c.date >= today)
         .sort((a, b) => a.date - b.date);
 
-      if (!concerts.length) return showConcertStatus(T.noConcerts);
+      if (!concerts.length) return showConcertStatus(T.noConcerts, false);
       concertList.append(...concerts.map(concertRow));
       concertStatus.hidden = true;
       addJsonLd(concertEvents(concerts));
