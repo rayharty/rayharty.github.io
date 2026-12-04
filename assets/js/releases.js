@@ -20,7 +20,7 @@ SITE.releases = [
     "cover": "assets/img/covers/friendly-advice.jpg",
     "spotify": "https://open.spotify.com/artist/3stYsX85nZlBSV6mfdntzS",
     "appleMusic": "https://music.apple.com/cz/album/friendly-advice-single/6838477615",
-    "youtube": ""
+    "youtube": "https://www.youtube.com/watch?v=coKDPSqOAaY"
   },
   {
     "title": "the world is spinning (demo)",
