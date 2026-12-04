@@ -33,7 +33,7 @@ const SITE = {
   // Tracklist nového alba – běží dokola v pásu dole na úvodní obrazovce.
   tracklist: [
     'fomo',
-    'friendly',
+    'friendly advice',
     'oh damn',
     'cave',
     'the greatest love song',
