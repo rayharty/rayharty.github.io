@@ -18,7 +18,7 @@ SITE.releases = [
     "type": "single",
     "year": 2026,
     "cover": "assets/img/covers/friendly-advice.jpg",
-    "spotify": "https://open.spotify.com/artist/3stYsX85nZlBSV6mfdntzS",
+    "spotify": "https://open.spotify.com/track/5rrIkfFZyMlYXk7q6Oh4Hv",
     "appleMusic": "https://music.apple.com/cz/album/friendly-advice-single/6838477615",
     "youtube": "https://www.youtube.com/watch?v=coKDPSqOAaY"
   },
