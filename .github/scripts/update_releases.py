@@ -9,11 +9,13 @@ Run by .github/workflows/releases.yml every hour.
 - The Spotify link is the matching track in the artist's Spotify embed player
   (the public Web API needs a Premium developer account). An EP or album, or a
   single Spotify does not show yet, links to the artist profile instead.
-- The YouTube link is the music video from the band channel's RSS feed. Until
+- For a single, the YouTube link is the music video from the band channel's
+  RSS feed (for an EP or album, it is left to be filled in by hand). Until
   there is one, it is the track's audio that YouTube Music generates on the
   "Ray Harty - Topic" channel (that channel has no usable feed: candidates come
   from YouTube search and each is confirmed with the official oEmbed endpoint).
-  Once the video is out, the link switches to it.
+  Once the video is out, the link switches to it. An EP's or album's Spotify
+  and YouTube links (album page, YouTube Music playlist) are added by hand.
 
 Links that are missing (no video yet, Spotify not live in the US yet) are
 retried on later runs for RELINK_DAYS after the release. Values entered by
@@ -187,7 +189,8 @@ def find_spotify(release, tracks):
 
 
 def find_youtube(release, videos):
-    if not videos:
+    # Singles only: an album's music video is one song, not the album.
+    if release['type'] != 'single' or not videos:
         return None
     earliest = (dt.date.fromisoformat(release['date']) - dt.timedelta(days=VIDEO_LEAD_DAYS)).isoformat()
     candidates = []
@@ -220,6 +223,8 @@ def is_topic(channel, name):
 
 
 def is_topic_video(url):
+    if 'watch?v=' not in url:  # A playlist (an album) stays as it is.
+        return False
     try:
         return is_topic(*youtube_owner(url)[:2])
     except Exception:  # Not a YouTube video, or gone: leave the link alone.

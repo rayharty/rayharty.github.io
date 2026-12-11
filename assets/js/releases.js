@@ -18,9 +18,9 @@ SITE.releases = [
     "type": "album",
     "year": 2026,
     "cover": "assets/img/covers/oh-damn.jpg",
-    "spotify": "https://open.spotify.com/artist/3stYsX85nZlBSV6mfdntzS",
+    "spotify": "https://open.spotify.com/album/10fziD4ri0vRjqIiL27ov5",
     "appleMusic": "https://music.apple.com/cz/album/oh-damn/6845435511",
-    "youtube": ""
+    "youtube": "https://music.youtube.com/playlist?list=OLAK5uy_n9gi_wpiTBnJbykbPg-f-2FoHd0slZwxQ"
   },
   {
     "title": "friendly advice",
