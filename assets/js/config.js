@@ -10,7 +10,7 @@ const SITE = {
 
   // Pro Google (knowledge panel).
   founded: '2025',
-  genres: ['Indie rock', 'Post-punk', 'Britpop'],
+  genres: ['Garage rock', 'Britpop', 'Indie rock'],
 
   // Odkazy na platformy (pořadí = pořadí na webu).
   links: {
